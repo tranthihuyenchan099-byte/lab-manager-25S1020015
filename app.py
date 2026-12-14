@@ -1,29 +1,12 @@
 
 # Mức phạt khi trả thiết bị trễ
-# MSSV: 25S1020015, chữ số cuối là 5
-MUC_PHAT = 1000 * (5 + 1)
-
+MUC_PHAT = 6000
 
 # Danh sách thiết bị trong phòng Lab
 thiet_bi = [
-    {
-        "ma": "TB01",
-        "ten": "Máy chiếu",
-        "nguoi_muon": None,
-        "so_ngay": 0
-    },
-    {
-        "ma": "TB02",
-        "ten": "Arduino Kit",
-        "nguoi_muon": None,
-        "so_ngay": 0
-    },
-    {
-        "ma": "TB03",
-        "ten": "Webcam",
-        "nguoi_muon": None,
-        "so_ngay": 0
-    }
+    {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0}
 ]
 
 
@@ -31,8 +14,6 @@ thiet_bi = [
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
-
-            # Kiểm tra thiết bị đã có người mượn chưa
             if tb["nguoi_muon"] is not None:
                 return False
 
@@ -44,7 +25,6 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
 
             return True
 
-    # Không tìm thấy mã thiết bị
     return False
 
 
@@ -59,7 +39,6 @@ def xem_dang_muon():
             print("Người mượn:", tb["nguoi_muon"])
             print("Số ngày mượn:", tb["so_ngay"])
             print("----------------------")
-
             dem += 1
 
     print("Số lượng:", dem)
@@ -70,12 +49,10 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
-
-            # Kiểm tra thiết bị có đang được mượn không
             if tb["nguoi_muon"] is None:
                 return -1
 
-            # Tính số tiền phạt nếu trả trễ
+            # Tính số ngày trả trễ
             so_ngay_tre = so_ngay_giu - tb["so_ngay"]
 
             if so_ngay_tre > 0:
@@ -83,17 +60,16 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
             else:
                 tien_phat = 0
 
-            # Xóa thông tin người mượn để thiết bị có thể được mượn lại
+            # Xóa thông tin người mượn sau khi trả thiết bị
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
 
             return tien_phat
 
-    # Không tìm thấy mã thiết bị
     return -1
 
 
-# Chạy thử các chức năng
+# Chạy thử chương trình
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
 
