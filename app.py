@@ -1,12 +1,28 @@
 
 # Mức phạt khi trả thiết bị trễ
-MUC_PHAT = 6000
+# MSSV: 25S1020015
+MUC_PHAT = 1000 * (5 + 1)
 
-# Danh sách thiết bị trong phòng Lab
+# Danh sách thiết bị
 thiet_bi = [
-    {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
-    {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
-    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0}
+    {
+        "ma": "TB01",
+        "ten": "Máy chiếu",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    },
+    {
+        "ma": "TB02",
+        "ten": "Arduino Kit",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    },
+    {
+        "ma": "TB03",
+        "ten": "Webcam",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    }
 ]
 
 
@@ -17,10 +33,7 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
             if tb["nguoi_muon"] is not None:
                 return False
 
-            # Lưu mã sinh viên của người mượn thiết bị
             tb["nguoi_muon"] = ma_sv
-
-            # Lưu số ngày mượn thiết bị
             tb["so_ngay"] = so_ngay
 
             return True
@@ -39,7 +52,11 @@ def xem_dang_muon():
             print("Người mượn:", tb["nguoi_muon"])
             print("Số ngày mượn:", tb["so_ngay"])
             print("----------------------")
+
             dem += 1
+
+    if dem == 0:
+        print("Hiện không có thiết bị nào đang được mượn.")
 
     print("Số lượng:", dem)
     return dem
@@ -52,7 +69,6 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
             if tb["nguoi_muon"] is None:
                 return -1
 
-            # Tính số ngày trả trễ
             so_ngay_tre = so_ngay_giu - tb["so_ngay"]
 
             if so_ngay_tre > 0:
@@ -60,7 +76,6 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
             else:
                 tien_phat = 0
 
-            # Xóa thông tin người mượn sau khi trả thiết bị
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
 
@@ -69,15 +84,18 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
     return -1
 
 
-# Chạy thử chương trình
+# CHẠY THỬ CHƯƠNG TRÌNH
 if __name__ == "__main__":
-    print("Quản lý thiết bị phòng Lab")
+    print("QUẢN LÝ THIẾT BỊ PHÒNG LAB")
 
     print("\n1. MƯỢN THIẾT BỊ")
     print(muon_thiet_bi("TB01", "25S1020015", 3))
 
     print("\n2. XEM THIẾT BỊ ĐANG MƯỢN")
-    xem_dang_muon()
+    print("Tổng số thiết bị đang được mượn:", dem)
 
     print("\n3. TRẢ THIẾT BỊ")
     print(tra_thiet_bi("TB01", 3))
+
+    print("\n4. KIỂM TRA SAU KHI TRẢ")
+    xem_dang_muon()
