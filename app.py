@@ -1,12 +1,25 @@
 
-# Mức phạt khi trả thiết bị trễ
-MUC_PHAT = 6000
+MUC_PHAT = 1000 * (5 + 1)
 
-# Danh sách thiết bị trong phòng Lab
 thiet_bi = [
-    {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
-    {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
-    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0}
+    {
+        "ma": "TB01",
+        "ten": "Máy chiếu",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    },
+    {
+        "ma": "TB02",
+        "ten": "Arduino Kit",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    },
+    {
+        "ma": "TB03",
+        "ten": "Webcam",
+        "nguoi_muon": None,
+        "so_ngay": 0
+    }
 ]
 
 
@@ -17,12 +30,8 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
             if tb["nguoi_muon"] is not None:
                 return False
 
-            # Lưu mã sinh viên của người mượn thiết bị
             tb["nguoi_muon"] = ma_sv
-
-            # Lưu số ngày mượn thiết bị
             tb["so_ngay"] = so_ngay
-
             return True
 
     return False
@@ -41,7 +50,10 @@ def xem_dang_muon():
             print("----------------------")
             dem += 1
 
-    print("Số lượng:", dem)
+    if dem == 0:
+        print("Hiện không có thiết bị nào đang được mượn.")
+
+    print("Tổng số thiết bị đang được mượn:", dem)
     return dem
 
 
@@ -49,18 +61,13 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
+
             if tb["nguoi_muon"] is None:
                 return -1
 
-            # Tính số ngày trả trễ
-            so_ngay_tre = so_ngay_giu - tb["so_ngay"]
+            so_ngay_tre = max(0, so_ngay_giu - tb["so_ngay"])
+            tien_phat = so_ngay_tre * MUC_PHAT
 
-            if so_ngay_tre > 0:
-                tien_phat = so_ngay_tre * MUC_PHAT
-            else:
-                tien_phat = 0
-
-            # Xóa thông tin người mượn sau khi trả thiết bị
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
 
@@ -69,9 +76,9 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
     return -1
 
 
-# Chạy thử chương trình
+# CHẠY THỬ CHƯƠNG TRÌNH
 if __name__ == "__main__":
-    print("Quản lý thiết bị phòng Lab")
+    print("QUẢN LÝ THIẾT BỊ PHÒNG LAB")
 
     print("\n1. MƯỢN THIẾT BỊ")
     print(muon_thiet_bi("TB01", "25S1020015", 3))
@@ -80,4 +87,7 @@ if __name__ == "__main__":
     xem_dang_muon()
 
     print("\n3. TRẢ THIẾT BỊ")
-    print(tra_thiet_bi("TB01", 3))
+    print("Tiền phạt:", tra_thiet_bi("TB01", 5))
+
+    print("\n4. KIỂM TRA SAU KHI TRẢ")
+    xem_dang_muon()
