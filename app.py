@@ -1,10 +1,9 @@
 
 # Mức phạt khi trả thiết bị trễ
-# MSSV: 25S1020015, chữ số cuối là 5
+# MSSV: 25S1020015
 MUC_PHAT = 1000 * (5 + 1)
 
-
-# Danh sách thiết bị trong phòng Lab
+# Danh sách thiết bị
 thiet_bi = [
     {
         "ma": "TB01",
@@ -31,20 +30,14 @@ thiet_bi = [
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
-
-            # Kiểm tra thiết bị đã có người mượn chưa
             if tb["nguoi_muon"] is not None:
                 return False
 
-            # Lưu mã sinh viên của người mượn thiết bị
             tb["nguoi_muon"] = ma_sv
-
-            # Lưu số ngày mượn thiết bị
             tb["so_ngay"] = so_ngay
 
             return True
 
-    # Không tìm thấy thiết bị
     return False
 
 
@@ -73,27 +66,21 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
-
-            # Kiểm tra thiết bị có đang được mượn không
             if tb["nguoi_muon"] is None:
                 return -1
 
-            # Tính số ngày trả trễ
             so_ngay_tre = so_ngay_giu - tb["so_ngay"]
 
-            # Tính tiền phạt
             if so_ngay_tre > 0:
                 tien_phat = so_ngay_tre * MUC_PHAT
             else:
                 tien_phat = 0
 
-            # Xóa thông tin người mượn sau khi trả thiết bị
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
 
             return tien_phat
 
-    # Không tìm thấy thiết bị
     return -1
 
 
