@@ -1,24 +1,83 @@
 
+# Mức phạt khi trả thiết bị trễ
 MUC_PHAT = 6000
 
+# Danh sách thiết bị trong phòng Lab
 thiet_bi = [
     {"ma": "TB01", "ten": "Máy chiếu", "nguoi_muon": None, "so_ngay": 0},
     {"ma": "TB02", "ten": "Arduino Kit", "nguoi_muon": None, "so_ngay": 0},
-    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0},
+    {"ma": "TB03", "ten": "Webcam", "nguoi_muon": None, "so_ngay": 0}
 ]
 
 
+# 1. MƯỢN THIẾT BỊ
 def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is not None:
+                return False
+
+            # Lưu mã sinh viên của người mượn thiết bị
+            tb["nguoi_muon"] = ma_sv
+
+            # Lưu số ngày mượn thiết bị
+            tb["so_ngay"] = so_ngay
+
+            return True
+
+    return False
 
 
+# 2. XEM THIẾT BỊ ĐANG MƯỢN
 def xem_dang_muon():
-    pass
+    dem = 0
+
+    for tb in thiet_bi:
+        if tb["nguoi_muon"] is not None:
+            print("Mã thiết bị:", tb["ma"])
+            print("Tên thiết bị:", tb["ten"])
+            print("Người mượn:", tb["nguoi_muon"])
+            print("Số ngày mượn:", tb["so_ngay"])
+            print("----------------------")
+            dem += 1
+
+    print("Số lượng:", dem)
+    return dem
 
 
+# 3. TRẢ THIẾT BỊ
 def tra_thiet_bi(ma_tb, so_ngay_giu):
-    pass
+    for tb in thiet_bi:
+        if tb["ma"] == ma_tb:
+            if tb["nguoi_muon"] is None:
+                return -1
+
+            # Tính số ngày trả trễ
+            so_ngay_tre = so_ngay_giu - tb["so_ngay"]
+
+            if so_ngay_tre > 0:
+                tien_phat = so_ngay_tre * MUC_PHAT
+            else:
+                tien_phat = 0
+
+            # Xóa thông tin người mượn sau khi trả thiết bị
+            tb["nguoi_muon"] = None
+            tb["so_ngay"] = 0
+
+            return tien_phat
+
+    return -1
 
 
+# Chạy thử chương trình
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+
+    print("\n1. MƯỢN THIẾT BỊ")
+    print(muon_thiet_bi("TB01", "25S1020015", 3))
+
+    print("\n2. XEM THIẾT BỊ ĐANG MƯỢN")
+    xem_dang_muon()
+
+    print("\n3. TRẢ THIẾT BỊ")
+    print(tra_thiet_bi("TB01", 3))
