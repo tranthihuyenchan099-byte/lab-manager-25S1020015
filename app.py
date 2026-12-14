@@ -92,7 +92,7 @@ if __name__ == "__main__":
     print(muon_thiet_bi("TB01", "25S1020015", 3))
 
     print("\n2. XEM THIẾT BỊ ĐANG MƯỢN")
-    xem_dang_muon()
+    print("Tổng số thiết bị đang được mượn:", dem)
 
     print("\n3. TRẢ THIẾT BỊ")
     print(tra_thiet_bi("TB01", 3))
