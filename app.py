@@ -2,6 +2,10 @@
 # Mức phạt khi trả thiết bị trễ
 # MSSV: 25S1020015
 MUC_PHAT = 1000 * (5 + 1)
+<<<<<<< HEAD
+
+=======
+>>>>>>> origin/main
 
 # Danh sách thiết bị
 thiet_bi = [
@@ -58,7 +62,11 @@ def xem_dang_muon():
     if dem == 0:
         print("Hiện không có thiết bị nào đang được mượn.")
 
+<<<<<<< HEAD
+    print("Tổng số thiết bị đang được mượn:", dem)
+=======
     print("Số lượng:", dem)
+>>>>>>> origin/main
     return dem
 
 
@@ -66,15 +74,20 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
+
             if tb["nguoi_muon"] is None:
                 return -1
 
+<<<<<<< HEAD
+            so_ngay_tre = max(0, so_ngay_giu - tb["so_ngay"])
+=======
             so_ngay_tre = so_ngay_giu - tb["so_ngay"]
+>>>>>>> origin/main
 
-            if so_ngay_tre > 0:
-                tien_phat = so_ngay_tre * MUC_PHAT
-            else:
-                tien_phat = 0
+            tien_phat = so_ngay_tre * MUC_PHAT
+
+            print("Số ngày trả trễ:", so_ngay_tre)
+            print("Mức phạt mỗi ngày:", MUC_PHAT)
 
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
@@ -95,7 +108,12 @@ if __name__ == "__main__":
     print("Tổng số thiết bị đang được mượn:", dem)
 
     print("\n3. TRẢ THIẾT BỊ")
+<<<<<<< HEAD
+    tien_phat = tra_thiet_bi("TB01", 5)
+    print("Tiền phạt:", tien_phat)
+=======
     print(tra_thiet_bi("TB01", 3))
+>>>>>>> origin/main
 
     print("\n4. KIỂM TRA SAU KHI TRẢ")
     xem_dang_muon()
