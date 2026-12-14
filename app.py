@@ -1,6 +1,10 @@
 
+# Mức phạt khi trả thiết bị trễ
+# MSSV: 25S1020015
 MUC_PHAT = 1000 * (5 + 1)
 
+
+# Danh sách thiết bị trong phòng Lab
 thiet_bi = [
     {
         "ma": "TB01",
@@ -32,6 +36,7 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
 
             tb["nguoi_muon"] = ma_sv
             tb["so_ngay"] = so_ngay
+
             return True
 
     return False
@@ -48,6 +53,7 @@ def xem_dang_muon():
             print("Người mượn:", tb["nguoi_muon"])
             print("Số ngày mượn:", tb["so_ngay"])
             print("----------------------")
+
             dem += 1
 
     if dem == 0:
@@ -66,7 +72,11 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
                 return -1
 
             so_ngay_tre = max(0, so_ngay_giu - tb["so_ngay"])
+
             tien_phat = so_ngay_tre * MUC_PHAT
+
+            print("Số ngày trả trễ:", so_ngay_tre)
+            print("Mức phạt mỗi ngày:", MUC_PHAT)
 
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
@@ -87,7 +97,8 @@ if __name__ == "__main__":
     xem_dang_muon()
 
     print("\n3. TRẢ THIẾT BỊ")
-    print("Tiền phạt:", tra_thiet_bi("TB01", 5))
+    tien_phat = tra_thiet_bi("TB01", 5)
+    print("Tiền phạt:", tien_phat)
 
     print("\n4. KIỂM TRA SAU KHI TRẢ")
     xem_dang_muon()
