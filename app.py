@@ -15,12 +15,15 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
             if tb["nguoi_muon"] is not None:
                 return False
 
+            # Lưu mã sinh viên của người mượn thiết bị
             tb["nguoi_muon"] = ma_sv
+
+            # Lưu số ngày mượn thiết bị
             tb["so_ngay"] = so_ngay
 
-            return True
+        return True
 
-    return False
+    return Falsegit 
 
 
 def xem_dang_muon():
